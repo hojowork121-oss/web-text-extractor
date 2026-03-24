@@ -1,0 +1,20 @@
+{
+  "manifest_version": 3,
+  "name": "Web Text Extractor",
+  "version": "1.0",
+  "description": "ページの表示テキストを抽出してTXTまたはCSVに出力",
+  "icons": {
+    "128": "icon.png"
+  },
+  "action": {
+    "default_popup": "popup.html"
+  },
+  "permissions": ["activeTab", "downloads", "scripting"],
+  "content_scripts": [
+    {
+      "matches": ["<all_urls>"],
+      "js": ["content.js"],
+      "run_at": "document_idle"
+    }
+  ]
+}
